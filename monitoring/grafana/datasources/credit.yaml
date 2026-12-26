@@ -1,0 +1,14 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: credit-prom
+    type: prometheus
+    url: http://prometheus:9090
+    access: proxy
+    isDefault: true
+    jsonData: {timeInterval: 5s}
+  - name: Loki
+    uid: credit-loki
+    type: loki
+    url: http://loki:3100
+    access: proxy

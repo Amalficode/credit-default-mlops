@@ -1,0 +1,48 @@
+Stage 5. Local processes on loopback. Docker Engine not used. Node Exporter used /proc and temporary CPU directory names in place of unavailable /sys. PromQL success counts are series counts.
+PASS 15.03%
+PASS 17.88%
+PASS 74.47%
+Expected HTTP 422
+Expected HTTP 422
+Expected HTTP 422
+Expected HTTP 422
+PASS
+[{'alertname': 'InvalidInputBurst', 'severity': 'warning'}]
+[('backend', 'up'), ('frontend', 'up'), ('loki', 'up'), ('node', 'up'), ('prometheus', 'up')]
+[({'detected_level': 'unknown', 'service': 'frontend', 'service_name': 'frontend'}, 31), ({'detected_level': 'unknown', 'service': 'backend', 'service_name': 'backend'}, 31)]
+Grafana: Кредитный скоринг · Журналы
+Потери при отправке в Loki success 1
+Активные оповещения Prometheus success 1
+Loki · 1 означает доступен success 1
+Grafana: Кредитный скоринг · Сервисы и ресурсы
+Доступны цели · из 5 success 1
+Запросы с запуска · API success 1
+Отклонены · 4xx с запуска success 1
+Ошибки · 5xx с запуска success 1
+Запросы в секунду · API success 3
+Время ответа · p95 за минуту success 2
+CPU · средняя загрузка Linux success 1
+Оперативная память Linux success 1
+Память процессов · RSS success 2
+Доступность сервисов · 1 означает доступен success 5
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.129s
+
+OK
+Compose configuration OK
+Checking prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: prometheus.yml is valid prometheus config file syntax
+
+Checking alerts.yml
+  SUCCESS: 4 rules found
+
+Checking 'alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 1 receivers
+ - 0 templates
+

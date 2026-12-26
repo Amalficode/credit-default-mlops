@@ -3,6 +3,7 @@ COPY web/requirements.txt /tmp/requirements.txt
 RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt
 FROM python:3.12-slim AS runtime
 WORKDIR /app
+COPY telemetry.py ./
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY --from=deps /opt/venv /opt/venv
 COPY web/ web/

@@ -1,6 +1,7 @@
 """Static demo and same-origin gateway to the internal scoring service."""
 import os
 from pathlib import Path
+from telemetry import instrument
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -44,3 +45,5 @@ async def call(request: Request):
         raise HTTPException(503, "Модель пока недоступна") from err
     return Response(r.content, status_code=r.status_code, media_type="application/json",
                     headers={"Cache-Control": "no-store"})
+
+instrument(app, "frontend", "/api/predict")

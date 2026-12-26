@@ -24,6 +24,7 @@ RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir -r /tmp
 
 FROM python:3.12-slim AS runtime
 WORKDIR /app
+COPY telemetry.py ./
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1
 COPY --from=deps /opt/venv /opt/venv
 COPY --from=artifacts /bundle/models/ bundle/models/

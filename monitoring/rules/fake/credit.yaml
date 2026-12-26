@@ -1,0 +1,9 @@
+groups:
+  - name: scoring-logs
+    interval: 10s
+    rules:
+      - alert: InvalidInputBurst
+        expr: |
+          sum(count_over_time({service="frontend"} | json | status="422" [2m])) >= 3
+        labels: {severity: warning}
+        annotations: {summary: 'Три или больше отклонённых заявок за две минуты'}

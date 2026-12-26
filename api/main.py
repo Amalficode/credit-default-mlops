@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Annotated
 import numpy as np
 import onnxruntime as ort
+from telemetry import instrument
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -98,3 +99,5 @@ def predict(client: Client, x_service_token: str = Header(default="")):
     if not 0 <= p <= 1:
         raise HTTPException(500, "Invalid probability")
     return {"probability": p, "threshold": THRESHOLD, "prediction": int(p >= THRESHOLD), "model": MODEL}
+
+instrument(app, "backend", "/predict")

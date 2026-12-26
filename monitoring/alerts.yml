@@ -1,0 +1,22 @@
+groups:
+  - name: credit
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: 'Нет метрик {{ $labels.job }} больше 30 секунд'
+      - alert: ScoringFailed
+        expr: increase(credit_requests_total{status="5xx"}[1m]) > 0
+        labels: {severity: critical}
+        annotations: {summary: 'Сервис вернул 5xx'}
+      - alert: SlowScoring
+        expr: histogram_quantile(0.95, sum by (le,job) (rate(credit_duration_seconds_bucket[1m]))) > 0.5
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: 'p95 превышает 500 мс'}
+      - alert: LogsLost
+        expr: increase(credit_log_dropped_total[2m]) > 0
+        labels: {severity: warning}
+        annotations: {summary: 'Не удалось сохранить событие в Loki'}
