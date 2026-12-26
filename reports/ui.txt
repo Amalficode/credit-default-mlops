@@ -1,0 +1,3 @@
+{"status":"ok","model":"MLP · ONNX FP32","threshold":0.3,"features":98}
+(1350, 945) UI PASS 74,23%
+(393, 852) UI PASS 74,23%

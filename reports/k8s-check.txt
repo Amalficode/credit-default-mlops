@@ -1,0 +1,8 @@
+ConfigMap schema OK
+Secret schema OK
+Service schema OK
+Service schema OK
+Deployment schema OK
+Deployment schema OK
+Ingress schema OK
+HorizontalPodAutoscaler schema OK

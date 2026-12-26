@@ -1,0 +1,5 @@
+outs:
+- md5: a281c91bc3d8ea92f567572847b48067
+  size: 1410
+  hash: md5
+  path: examples.json

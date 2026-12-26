@@ -1,0 +1,14 @@
+.terraform/
+*.tfstate*
+*.tfplan
+*.auto.tfvars*
+*.local.tfvars
+*.local.hcl
+*.pem
+*.key
+.env*
+*.log
+crash.*
+**/authorized_key.json
+**/key.json
+**/kubeconfig*

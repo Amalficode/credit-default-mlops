@@ -1,0 +1,23 @@
+Terraform v1.12.2
+terraform fmt -recursive -check
+PASS
+Success! The configuration is valid.
+
+layout.tftest.hcl... in progress
+  run "cpu_default"... pass
+  run "gpu_opt_in"... pass
+  run "production"... pass
+  run "reject_global_admin"... pass
+  run "reject_typo"... pass
+layout.tftest.hcl... tearing down
+layout.tftest.hcl... pass
+
+Success! 5 passed, 0 failed.
+YAML OK scoring
+YAML OK default-deny
+YAML OK allow-dns
+YAML OK frontend
+YAML OK backend
+OK 15 resource declarations, 122 attributes and blocks
+Static checks compare argument names and required fields with provider 0.165.0 resource docs. YAML checked against Kubernetes 1.32.0 strict JSON schemas.
+Initial local run was limited by socket permissions. Subsequent Colab verification passed all 8 tests. See terraform_check.txt. No deployment.

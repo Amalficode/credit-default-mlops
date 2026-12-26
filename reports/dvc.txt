@@ -1,0 +1,5 @@
+A       models/
+A       examples.json
+4 files fetched and 3 files added
+models/pd_fp32.onnx: OK
+models/schema.json: OK

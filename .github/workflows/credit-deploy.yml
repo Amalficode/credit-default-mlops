@@ -1,0 +1,59 @@
+name: Deploy and monitor credit scoring
+on:
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        required: true
+      external:
+        type: boolean
+        required: true
+permissions:
+  contents: read
+jobs:
+  deliver:
+    if: github.ref == 'refs/heads/track-2-production' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: ${{ inputs.target }}
+    env:
+      TARGET: ${{ inputs.target }}
+      EXTERNAL: ${{ inputs.external }}
+      KUBECONFIG: ${{ github.workspace }}/../credit-kubeconfig
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: credit-${{ github.sha }}
+      - name: Verify release
+        run: |
+          sha256sum -c release.sha256
+          docker load -i release.tar
+      - name: Create temporary cluster
+        if: ${{ !inputs.external }}
+        run: |
+          if ! command -v kind; then
+            go install sigs.k8s.io/kind@v0.30.0
+            export PATH="$(go env GOPATH)/bin:$PATH"
+            echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          fi
+          kind create cluster --name "credit-$TARGET" --wait 120s --kubeconfig "$KUBECONFIG"
+      - name: Deploy exact images and wait for both rollouts
+        env:
+          CLUSTER_CONFIG: ${{ secrets.CREDIT_KUBECONFIG_B64 }}
+          REGISTRY: ${{ vars.CREDIT_REGISTRY }}
+          REGISTRY_USER: ${{ secrets.CREDIT_REGISTRY_USER }}
+          REGISTRY_PASSWORD: ${{ secrets.CREDIT_REGISTRY_PASSWORD }}
+          SERVICE_TOKEN: ${{ secrets.CREDIT_SERVICE_TOKEN }}
+        run: bash ci/deploy.sh
+      - name: Monitor rollout and live predictions
+        run: bash ci/monitor.sh
+      - name: Clean up
+        if: always()
+        run: |
+          if [[ "$EXTERNAL" == false ]]; then
+            kind delete cluster --name "credit-$TARGET"
+          fi
+          rm -f "$KUBECONFIG"

@@ -1,0 +1,45 @@
+name: credit-track2
+x-runtime: &runtime
+  read_only: true
+  tmpfs:
+    - /tmp:size=32m
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  healthcheck: &probe
+    interval: 5s
+    timeout: 4s
+    retries: 10
+    start_period: 8s
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+services:
+  backend:
+    <<: *runtime
+    image: credit-backend:1.0.0
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+      args:
+        MODEL_SOURCE: ${MODEL_SOURCE:-bundled}
+    networks: [private]
+  frontend:
+    <<: *runtime
+    image: credit-frontend:1.0.0
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND_URL: http://backend:8000
+    networks: [private, public]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    healthcheck:
+      <<: *probe
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3)"]
+networks:
+  private:
+    internal: true
+  public: {}

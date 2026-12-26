@@ -1,0 +1,11 @@
+test_examples (test_stage3.TestScoring.test_examples) ... ok
+test_gateway_to_model (test_stage3.TestScoring.test_gateway_to_model) ... ok
+test_health (test_stage3.TestScoring.test_health) ... ok
+test_missing_extra_invalid (test_stage3.TestScoring.test_missing_extra_invalid) ... ok
+test_secret (test_stage3.TestScoring.test_secret) ... ok
+test_web (test_stage3.TestScoring.test_web) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.096s
+
+OK

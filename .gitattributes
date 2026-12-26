@@ -1,0 +1,5 @@
+bundle/models/*.onnx binary
+bundle/models/schema.json -text
+bundle/store/** binary
+bundle/SHA256SUMS text eol=lf
+*.sh text eol=lf

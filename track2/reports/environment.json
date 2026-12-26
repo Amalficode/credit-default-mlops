@@ -1,0 +1,9 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "python": "3.12.16",
+  "runtime": "1.23.2",
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "platform": "Linux"
+}

@@ -1,0 +1,29 @@
+actionlint 1.7.7 PASS
+ci/deploy.sh syntax PASS
+ci/monitor.sh syntax PASS
+ci/scan.sh syntax PASS
+ConfigMap schema OK
+Secret schema OK
+Service schema OK
+Service schema OK
+Deployment schema OK
+Deployment schema OK
+Ingress schema OK
+HorizontalPodAutoscaler schema OK
+test_examples (test_stage3.TestScoring.test_examples) ... ok
+test_gateway_to_model (test_stage3.TestScoring.test_gateway_to_model) ... ok
+test_health (test_stage3.TestScoring.test_health) ... ok
+test_missing_extra_invalid (test_stage3.TestScoring.test_missing_extra_invalid) ... ok
+test_secret (test_stage3.TestScoring.test_secret) ... ok
+test_web (test_stage3.TestScoring.test_web) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.102s
+
+OK
+PASS 15.03%
+PASS 17.88%
+PASS 74.47%
+Trivy fixture HIGH PASS
+Trivy fixture CRITICAL PASS
+Trivy fixture empty PASS

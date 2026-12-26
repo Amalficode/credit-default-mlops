@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amalfi · Кредитный скоринг</title>
+<link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script>
+</head><body>
+<header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#146856" rx="10"/><path d="M8 25L17 9H20L29 25H24L18.5 15L13 25Z" fill="#fff"/><circle cx="18.5" cy="24" r="2.3" fill="#c1ed95"/></svg> Amalfi <span>ML</span></div><div class="state" id="state" role="status">Подключение…</div></div></header>
+<main class="wrap">
+<p class="label">Кредитный скоринг &nbsp; / &nbsp; Трек 2</p>
+<h1>Оценка риска дефолта</h1>
+<p class="intro">Как история платежей влияет на прогноз на следующий месяц? Выбери пример или измени данные.</p>
+<div class="layout">
+<form id="inputs"><div class="panel">
+<h2>Учебная заявка</h2>
+<div class="tabs" role="group" aria-label="Сценарии платежей"><button type="button">Без просрочек</button><button type="button">Одна просрочка</button><button type="button">Несколько просрочек</button></div>
+<div class="fields">
+<label>Лимит карты, NT$<input type="number" min="1" max="100000000" name="LIMIT_BAL" required></label>
+<label>Возраст, лет<input type="number" min="18" max="110" name="AGE" required></label>
+</div>
+<details><summary>Профиль клиента</summary>
+<div class="fields">
+<label>Пол<select name="SEX"><option value="1">Мужской</option><option value="2">Женский</option></select></label>
+<label>Образование<select name="EDUCATION"><option value="1">Послевузовское</option><option value="2">Высшее</option><option value="3">Среднее</option><option value="4">Другое</option><option value="0">Нет данных</option></select></label>
+<label>Семейное положение<select name="MARRIAGE"><option value="1">В браке</option><option value="2">Вне брака</option><option value="3">Другое</option><option value="0">Нет данных</option></select></label>
+</div></details>
+<details open><summary>Платежи за шесть месяцев</summary>
+<div class="history" id="history"><small>Период</small><small>Статус</small><small>Счёт, NT$</small><small>Платёж, NT$</small></div>
+<p class="hint">Сверху последний месяц. Статус показывает длительность просрочки. Суммы в новых тайваньских долларах.</p>
+</details><button class="primary" id="compute" disabled>Рассчитать риск <span>→</span></button>
+</div></form>
+<aside><section class="result" aria-live="polite">
+<div class="label">Вероятность дефолта</div>
+<div class="value" id="pd">—</div>
+<div id="decision">Ожидаем данные</div>
+<div class="track"><div id="fill"></div><i id="mark"></i></div>
+<div class="ticks"><span>0%</span><span id="limit"></span><span>100%</span></div>
+<hr><div class="row"><span>Модель</span><strong id="model">—</strong></div>
+<div class="row"><span>Признаки</span><strong id="dim">—</strong></div>
+</section>
+<div class="note"><h3>Как читать результат</h3><p>Если оценка достигает порога, модель относит заявку к группе повышенного риска.</p><p>Демонстрация на основе данных UCI. Используй вымышленные значения. Этот прогноз сам по себе не определяет решение о кредите.</p></div>
+</aside></div>
+<footer>UCI · Default of Credit Card Clients &nbsp; / &nbsp; Наталья Бродо</footer>
+</main></body></html>

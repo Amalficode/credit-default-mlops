@@ -1,0 +1,67 @@
+Terraform 1.12.2 / Yandex 0.165.0 / mock only / PASS
+
+$ terraform fmt -recursive -check -diff
+
+$ terraform init -backend=false -no-color
+Initializing provider plugins...
+
+Terraform has been successfully initialized!
+
+$ terraform validate -no-color
+Success! The configuration is valid.
+
+
+$ terraform test -no-color
+layout.tftest.hcl... in progress
+  run "cpu_default"... pass
+  run "gpu_opt_in"... pass
+  run "production"... pass
+  run "reject_global_admin"... pass
+  run "reject_typo"... pass
+layout.tftest.hcl... tearing down
+layout.tftest.hcl... pass
+
+Success! 5 passed, 0 failed.
+
+$ terraform init -backend=false -lockfile=readonly -no-color
+Initializing modules...
+- state in ../modules/storage
+Initializing provider plugins...
+- Reusing previous version of yandex-cloud/yandex from the dependency lock file
+- Installing yandex-cloud/yandex v0.165.0...
+- Installed yandex-cloud/yandex v0.165.0 (unauthenticated)
+
+Terraform has been successfully initialized!
+
+$ terraform validate -no-color
+Success! The configuration is valid.
+
+
+$ terraform init -backend=false -lockfile=readonly -no-color
+Initializing modules...
+- kubernetes in modules/kubernetes
+- layout in modules/layout
+- monitoring in modules/monitoring
+- network in modules/network
+- storage in modules/storage
+Initializing provider plugins...
+- Reusing previous version of yandex-cloud/yandex from the dependency lock file
+- Installing yandex-cloud/yandex v0.165.0...
+- Installed yandex-cloud/yandex v0.165.0 (unauthenticated)
+
+Terraform has been successfully initialized!
+
+$ terraform validate -no-color
+Success! The configuration is valid.
+
+
+$ terraform test -no-color
+tests/infra.tftest.hcl... in progress
+  run "cpu"... pass
+  run "gpu"... pass
+  run "prod"... pass
+tests/infra.tftest.hcl... tearing down
+tests/infra.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.
+PASS: configuration validated, 5 layout tests + 3 mock plans. No deployment.
