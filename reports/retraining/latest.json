@@ -1,0 +1,30 @@
+{
+  "plan": {
+    "week": "2026-W52",
+    "causes": [
+      "manual",
+      "weekly"
+    ],
+    "key": "9ac119ab9c940f23",
+    "batch": null,
+    "alarm": null
+  },
+  "train": 24000,
+  "test": 6000,
+  "epochs": 5,
+  "incumbent": {
+    "auc": 0.7732646505740701,
+    "f1": 0.5367107195301027,
+    "brier": 0.1362162525303039
+  },
+  "candidate": {
+    "auc": 0.7732646505740701,
+    "f1": 0.5367107195301027,
+    "brier": 0.1362162525303039
+  },
+  "sha256": "e05618bd041673bf91f7ef503d637862f08d8f14771a3b5c34971c5b35666619",
+  "incumbent_sha256": "e05618bd041673bf91f7ef503d637862f08d8f14771a3b5c34971c5b35666619",
+  "gate": true,
+  "status": "review",
+  "deployed": false
+}

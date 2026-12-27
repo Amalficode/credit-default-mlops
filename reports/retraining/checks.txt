@@ -1,0 +1,20 @@
+weekly Airflow DAG success
+  ONNX export and parity PASS 24000 6000
+no changes Airflow DAG success
+  Skipped after trigger check
+new_data Airflow DAG success
+  ONNX export and parity PASS 25100 6000
+  simulated input, train = 25100 deployed = False
+drift Airflow DAG success
+  ONNX export and parity PASS 24000 6000
+  simulated input, train = 24000 deployed = False
+manual Airflow DAG success
+  ONNX export and parity PASS 24000 6000
+Synthetic batch: 1100 copied training rows with shifted age and new IDs. Drift: isolated review=true fixture.
+Original data reproduced incumbent: e05618bd041673bf91f7ef503d637862f08d8f14771a3b5c34971c5b35666619
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+Compose configuration OK

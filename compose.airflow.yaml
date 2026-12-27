@@ -1,0 +1,31 @@
+name: credit-training
+services:
+  airflow:
+    build: ./automation
+    environment:
+      AIRFLOW_HOME: /opt/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /project/automation/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__PARALLELISM: "1"
+      AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      CREDIT_ROOT: /project
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: /project
+    init: true
+    command: ["schedule"]
+    volumes:
+      - airflow-home:/opt/airflow
+      - ./automation:/project/automation:ro
+      - ./src:/project/src:ro
+      - ./params.json:/project/params.json:ro
+      - ./track2:/project/track2:ro
+      - ./bundle/models:/project/bundle/models:ro
+      - ./bundle/SHA256SUMS:/project/bundle/SHA256SUMS:ro
+      - ./data/raw:/project/data/raw:ro
+      - ./reports/drift:/project/reports/drift:ro
+      - ./reports/retraining:/project/reports/retraining
+volumes:
+  airflow-home: {}
