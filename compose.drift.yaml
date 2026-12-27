@@ -1,0 +1,19 @@
+name: credit-drift
+services:
+  drift:
+    build: ./drift
+    network_mode: none
+    working_dir: /project
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EVIDENTLY_DO_NOT_TRACK: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    volumes:
+      - ./api:/project/api:ro
+      - ./telemetry.py:/project/telemetry.py:ro
+      - ./drift:/project/drift:ro
+      - ./bundle/models:/project/bundle/models:ro
+      - ./bundle/SHA256SUMS:/project/bundle/SHA256SUMS:ro
+      - ./track2/models:/project/track2/models:ro
+      - ./data/raw:/project/data/raw:ro
+      - ./reports/drift:/project/reports/drift

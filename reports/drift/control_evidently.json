@@ -1,0 +1,270 @@
+{
+  "metrics": [
+    {
+      "id": "414750e39ed16b64cf4d122526b6e68f",
+      "metric_name": "DriftedColumnsCount(drift_share=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:DriftedColumnsCount",
+        "drift_share": 0.25
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "cf96942586bfd116687e35498304c142",
+      "metric_name": "ValueDrift(column=LIMIT_BAL,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "LIMIT_BAL",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.04282093538224296
+    },
+    {
+      "id": "bfbe1917dd522d9cb01b5ac2565fa4e0",
+      "metric_name": "ValueDrift(column=AGE,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "AGE",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.03386679419582783
+    },
+    {
+      "id": "97bfe107e0e1ea8add2152ba8b8a0010",
+      "metric_name": "ValueDrift(column=BILL_AMT1,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT1",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.042295347225609424
+    },
+    {
+      "id": "9d9d63119b32fa12c2100e1522d75fdf",
+      "metric_name": "ValueDrift(column=BILL_AMT2,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT2",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.029520667617013423
+    },
+    {
+      "id": "1d017a6575c765d9e7e0be1f57f90df9",
+      "metric_name": "ValueDrift(column=BILL_AMT3,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT3",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.055038867714382246
+    },
+    {
+      "id": "7b34c887dde53c02ccce7742ca4b2f67",
+      "metric_name": "ValueDrift(column=BILL_AMT4,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT4",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.03695719235038315
+    },
+    {
+      "id": "f4e79016a74b356f58e47450e46a7ef5",
+      "metric_name": "ValueDrift(column=BILL_AMT5,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT5",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.044619686720202216
+    },
+    {
+      "id": "f6131ee11c6453ceca962ce499dd4dec",
+      "metric_name": "ValueDrift(column=BILL_AMT6,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT6",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.0520339472831178
+    },
+    {
+      "id": "d554aad635ce88163c72342741a0decc",
+      "metric_name": "ValueDrift(column=PAY_AMT1,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT1",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.0334160461287011
+    },
+    {
+      "id": "8c14bcb8faa2ba4ef772db3859e4dedf",
+      "metric_name": "ValueDrift(column=PAY_AMT2,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT2",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.08641425611294741
+    },
+    {
+      "id": "6151110c37e7faf12ae844aaad48aca9",
+      "metric_name": "ValueDrift(column=PAY_AMT3,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT3",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.04056013040533693
+    },
+    {
+      "id": "a5df797f6c6fecaad2df897f39667f66",
+      "metric_name": "ValueDrift(column=PAY_AMT4,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT4",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.051932191003271684
+    },
+    {
+      "id": "de7b9bd085589be0f8a2f40fc6b10ffc",
+      "metric_name": "ValueDrift(column=PAY_AMT5,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT5",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.0747748609913962
+    },
+    {
+      "id": "b266b93f78d5ea9d757cbb1f923a8912",
+      "metric_name": "ValueDrift(column=PAY_AMT6,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT6",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.025130175009346875
+    },
+    {
+      "id": "ed8c4491345e1f24695593301496fd01",
+      "metric_name": "ValueDrift(column=SEX,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "SEX",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.0009621172262563957
+    },
+    {
+      "id": "a01621e6a10dada7f737bd9cb96ca42f",
+      "metric_name": "ValueDrift(column=EDUCATION,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "EDUCATION",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.026539100843117537
+    },
+    {
+      "id": "738773944896df17432de95422475bc9",
+      "metric_name": "ValueDrift(column=MARRIAGE,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "MARRIAGE",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.007791968841730511
+    },
+    {
+      "id": "cfdb8f50e8a192582d2e10c953975039",
+      "metric_name": "ValueDrift(column=PAY_0,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_0",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.025088850867953667
+    },
+    {
+      "id": "bfd037ca6dfe7fc2740b9f143d6961cc",
+      "metric_name": "ValueDrift(column=PAY_2,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_2",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.0234389041433674
+    },
+    {
+      "id": "e2da044718c419fc13f74ccb756b06f5",
+      "metric_name": "ValueDrift(column=PAY_3,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_3",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.02212212466729633
+    },
+    {
+      "id": "d8836f2f553c3284e053d2d2d66153a9",
+      "metric_name": "ValueDrift(column=PAY_4,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_4",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.027546920283687885
+    },
+    {
+      "id": "a98c9cbfe3cc201576229f22f865cabb",
+      "metric_name": "ValueDrift(column=PAY_5,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_5",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.026297695747896314
+    },
+    {
+      "id": "4e1dcff07fd86cd82331f4277a4e3373",
+      "metric_name": "ValueDrift(column=PAY_6,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_6",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.025973019385305957
+    }
+  ],
+  "tests": []
+}

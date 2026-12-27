@@ -1,0 +1,10 @@
+{
+  "source": "uci_reference_replay",
+  "review": false,
+  "flags": {
+    "data": false,
+    "concept_proxy": false,
+    "decay": false
+  },
+  "automatic_release": false
+}
